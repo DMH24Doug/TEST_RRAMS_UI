@@ -1,0 +1,18 @@
+  feature/demo-hardening             [m 02a849c [[34morigin/feature/demo-hardening[m: gone] update: demo preparations
+  feature/inventory-adjustment-alerts[m f76ba0e [[34morigin/feature/inventory-adjustment-alerts[m: gone] feature: Room management inventory (updates)
+  feature/multi-resort-data-isolation[m d0aca04 [[34morigin/feature/multi-resort-data-isolation[m: gone] feat: multi-resort-data-isolation
+  feature/reservation-enforcement    [m 31fa3c2 [[34morigin/feature/reservation-enforcement[m: gone] feat: reservation enforcement updates
+  feature/resort-management          [m c35bfaa [[34morigin/feature/resort-management[m: gone] feat: resort management updates
+  feature/restriction-minStay-cta    [m fc9abda [[34morigin/feature/restriction-minStay-cta[m: gone] Implement seasonal rate restrictions and validation
+  fix/log-issues                     [m 89567d4 [[34morigin/fix/log-issues[m: gone] fix: log issues feature update
+  fix/overall-system-bugs            [m 8a2a2c3 [[34morigin/fix/overall-system-bugs[m: gone] fix: system-bugs
+  fix/re-arrangment-of-features      [m 1510ced [[34morigin/fix/re-arrangment-of-features[m: gone] fix: rearranging room management feature
+  fix/responsive-UI                  [m 8a8bcad [[34morigin/fix/responsive-UI[m: gone] Merge pull request #15 from DMH24Doug/fix/roles-managment
+* [32mfix/restore-reverted-security      [m 80bea58 [[34morigin/fix/restore-reverted-security[m] Update TotpService.php
+  fix/roles-managment                [m 8b4eeb9 [[34morigin/fix/roles-managment[m: gone] update: roles management and test cases
+  main                               [m b199379 [[34morigin/main[m] Merge pull request #53 from DMH24Doug/fix/restore-reverted-security
+  refactor/separate-business-logic   [m ece1f6a [[34morigin/refactor/separate-business-logic[m: gone] refractor: clean code restructure
+  setup/azure                        [m 4d19368 [[34morigin/setup/azure[m] Merge branch 'main' into setup/azure
+  setup/azure-deployment             [m 52d3915 [[34morigin/setup/azure-deployment[m] azure deployment setup
+  test/system-check                  [m 99e6642 [[34morigin/test/system-check[m] update: test cases and refinements
+  update/UI-enhancements             [m 3ee8b65 [[34morigin/update/UI-enhancements[m: gone] Merge pull request #23 from DMH24Doug/feature/room-availability

@@ -1,0 +1,393 @@
+// Resort Reservation System
+// Current DBML generated from the live Adminer/MySQL schema.
+// Paste this file into https://dbdiagram.io for an ERD.
+
+Project "Resort Reservation and Availability Management System" {
+  database_type: "MySQL"
+  Note: "Current live schema for roles, users, resorts, room setup, availability, reservations, notifications, settings, and audit logs."
+}
+
+Table roles {
+  role_id int [pk, increment]
+  role_name varchar(100) [not null, unique]
+  role_description varchar(255)
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table permissions {
+  permission_id int [pk, increment]
+  permission_name varchar(255) [not null, unique]
+  permission_description varchar(255)
+  created_at timestamp
+}
+
+Table role_permissions {
+  role_id int [not null]
+  permission_id int [not null]
+  assigned_at timestamp
+
+  indexes {
+    (role_id, permission_id) [pk]
+  }
+}
+
+Table resorts {
+  resort_id int [pk, increment]
+  name varchar(255) [not null]
+  code varchar(100) [not null, unique]
+  address varchar(500)
+  contact_info varchar(500)
+  timezone varchar(100)
+  currency varchar(10)
+  check_in_time time
+  check_out_time time
+  status varchar(20)
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table users {
+  user_id int [pk, increment]
+  username varchar(255) [not null, unique]
+  first_name varchar(100)
+  last_name varchar(100)
+  user_email varchar(255) [not null, unique]
+  user_password varchar(255) [not null]
+  phone_number varchar(20)
+  user_status varchar(20)
+  role_id int [not null]
+  resort_id int
+  created_at timestamp
+  updated_at timestamp
+  created_by int
+  updated_by int
+  totp_secret varchar(255)
+  totp_enabled tinyint
+  totp_backup_codes json
+}
+
+Table user_audit_logs {
+  audit_id int [pk, increment]
+  user_id int
+  action varchar(100) [not null]
+  table_name varchar(100) [not null]
+  record_id int
+  old_value text
+  new_value text
+  ip_address varchar(45)
+  created_at timestamp
+}
+
+Table bedding_templates {
+  bedding_template_id int [pk, increment]
+  template_name varchar(100) [not null]
+  bedding_name varchar(255) [not null]
+  max_occupancy int
+  max_adults int
+  max_children int
+  max_infants int
+  standard_occupancy int
+  is_default tinyint
+  extra_bed_allowed tinyint
+  crib_allowed tinyint
+  display_order int
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table room_types {
+  room_type_id int [pk, increment]
+  resort_id int [not null]
+  name varchar(255) [not null]
+  internal_code varchar(100) [not null]
+  description text
+  max_occupancy int
+  max_adults int
+  max_children int
+  max_infants int
+  standard_occupancy int
+  base_bedding_type varchar(100)
+  bedding_template_id int
+  total_units int
+  status varchar(20)
+  created_at timestamp
+  updated_at timestamp
+  created_by int
+  updated_by int
+}
+
+Table rooms {
+  room_id int [pk, increment]
+  resort_id int [not null]
+  room_type_id int [not null]
+  room_code varchar(100) [not null]
+  status varchar(20) [not null]
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (resort_id, room_code) [unique]
+    (resort_id, room_type_id, status)
+  }
+}
+
+Table room_type_pax_rules {
+  room_type_id int [pk]
+  max_occupancy int [not null]
+  max_adults int [not null]
+  max_children int [not null]
+  max_infants int [not null]
+  standard_occupancy int [not null]
+}
+
+Table bedding_configurations {
+  bedding_id int [pk, increment]
+  room_type_id int [not null]
+  bedding_template_id int
+  configuration_name varchar(255) [not null]
+  bed_mix_json text
+  is_default tinyint
+  extra_bed_allowed tinyint
+  crib_allowed tinyint
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table occupancy_rules {
+  rule_id int [pk, increment]
+  room_type_id int [not null]
+  min_adults int
+  max_adults int
+  max_children int
+  max_infants int
+  max_total_occupancy int
+  children_count_toward_total tinyint
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table room_inventory {
+  inventory_id int [pk, increment]
+  room_type_id int [not null]
+  resort_id int [not null]
+  total_units int
+  active tinyint
+  manual_adjustment int
+  created_at timestamp
+  updated_at timestamp
+  created_by int
+  updated_by int
+}
+
+Table daily_room_inventory {
+  daily_inventory_id int [pk, increment]
+  resort_id int [not null]
+  room_type_id int [not null]
+  inventory_date date [not null]
+  available_units int [not null]
+  adjustment_delta int
+  adjustment_reason varchar(255)
+  adjusted_by int
+  last_adjusted_at timestamp
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (resort_id, room_type_id, inventory_date) [unique]
+  }
+}
+
+Table seasonal_rates {
+  rate_id int [pk, increment]
+  room_type_id int [not null]
+  resort_id int [not null]
+  name varchar(255) [not null]
+  start_date date [not null]
+  end_date date [not null]
+  base_rate decimal(10,2) [not null]
+  adult_rate decimal(10,2)
+  child_rate decimal(10,2)
+  extra_bed_rate decimal(10,2)
+  min_stay int [not null]
+  closed_to_arrival tinyint [not null]
+  status varchar(20)
+  created_at timestamp
+  updated_at timestamp
+  created_by int
+  updated_by int
+}
+
+Table room_base_rates {
+  base_rate_id int [pk, increment]
+  resort_id int [not null]
+  room_type_id int [not null, unique]
+  base_rate decimal(10,2) [not null]
+  included_adults int [not null]
+  included_children int [not null]
+  included_infants int [not null]
+  status varchar(20) [not null]
+  created_at timestamp
+  updated_at timestamp
+  created_by int
+  updated_by int
+}
+
+Table extra_rates {
+  extra_rate_id int [pk, increment]
+  resort_id int [not null]
+  extra_code varchar(100) [not null]
+  extra_name varchar(150) [not null]
+  charge_type varchar(30) [not null]
+  amount decimal(10,2) [not null]
+  taxable tinyint [not null]
+  status varchar(20) [not null]
+  created_at timestamp
+  updated_at timestamp
+  created_by int
+  updated_by int
+
+  indexes {
+    (resort_id, extra_code) [unique]
+  }
+}
+
+Table reservations {
+  reservation_id int [pk, increment]
+  reservation_code varchar(100) [not null, unique]
+  resort_id int [not null]
+  room_type_id int [not null]
+  bedding_id int
+  guest_name varchar(255) [not null]
+  guest_email varchar(255) [not null]
+  guest_phone varchar(50)
+  check_in_date date [not null]
+  check_out_date date [not null]
+  adults int
+  children int
+  infants int
+  status varchar(20)
+  total_amount decimal(12,2)
+  extra_amenities_json text
+  arrival_time varchar(10)
+  special_requests text
+  payment_method varchar(50)
+  payment_status varchar(30) [not null]
+  guarantee_type varchar(30) [not null]
+  guarantee_reference varchar(120)
+  guarantee_amount decimal(12,2) [not null]
+  created_at timestamp
+  updated_at timestamp
+  created_by int
+  updated_by int
+}
+
+Table reference_options {
+  reference_option_id int [pk, increment]
+  option_group varchar(100) [not null]
+  option_value varchar(100) [not null]
+  option_label varchar(150) [not null]
+  sort_order int [not null]
+  is_active tinyint [not null]
+  meta_json text
+  created_at timestamp
+  updated_at timestamp
+
+  indexes {
+    (option_group, option_value) [unique]
+  }
+}
+
+Table system_settings {
+  id int [pk, increment]
+  setting_key varchar(100) [not null, unique]
+  setting_value varchar(255) [not null]
+  updated_at timestamp
+}
+
+Table notifications {
+  notification_id int [pk, increment]
+  event_key varchar(191) [not null, unique]
+  source_type varchar(30) [not null]
+  notification_type varchar(20) [not null]
+  title varchar(191) [not null]
+  message text [not null]
+  href varchar(500) [not null]
+  role_scope varchar(100)
+  resort_id int
+  status varchar(20) [not null]
+  metadata_json longtext
+  created_at timestamp
+  updated_at timestamp
+  resolved_at timestamp
+  last_seen_at timestamp
+}
+
+Table notification_reads {
+  notification_read_id int [pk, increment]
+  notification_id int [not null]
+  user_id int [not null]
+  read_at timestamp
+
+  indexes {
+    (notification_id, user_id) [unique]
+  }
+}
+
+Ref: role_permissions.role_id > roles.role_id
+Ref: role_permissions.permission_id > permissions.permission_id
+
+Ref: users.role_id > roles.role_id
+Ref: users.resort_id > resorts.resort_id
+Ref: users.created_by > users.user_id
+Ref: users.updated_by > users.user_id
+
+Ref: user_audit_logs.user_id > users.user_id
+
+Ref: room_types.resort_id > resorts.resort_id
+Ref: room_types.bedding_template_id > bedding_templates.bedding_template_id
+Ref: room_types.created_by > users.user_id
+Ref: room_types.updated_by > users.user_id
+
+Ref: rooms.resort_id > resorts.resort_id
+Ref: rooms.room_type_id > room_types.room_type_id
+
+Ref: room_type_pax_rules.room_type_id > room_types.room_type_id
+
+Ref: bedding_configurations.room_type_id > room_types.room_type_id
+Ref: bedding_configurations.bedding_template_id > bedding_templates.bedding_template_id
+
+Ref: occupancy_rules.room_type_id > room_types.room_type_id
+
+Ref: room_inventory.room_type_id > room_types.room_type_id
+Ref: room_inventory.resort_id > resorts.resort_id
+Ref: room_inventory.created_by > users.user_id
+Ref: room_inventory.updated_by > users.user_id
+
+Ref: daily_room_inventory.resort_id > resorts.resort_id
+Ref: daily_room_inventory.room_type_id > room_types.room_type_id
+Ref: daily_room_inventory.adjusted_by > users.user_id
+
+Ref: seasonal_rates.room_type_id > room_types.room_type_id
+Ref: seasonal_rates.resort_id > resorts.resort_id
+Ref: seasonal_rates.created_by > users.user_id
+Ref: seasonal_rates.updated_by > users.user_id
+
+Ref: room_base_rates.resort_id > resorts.resort_id
+Ref: room_base_rates.room_type_id > room_types.room_type_id
+Ref: room_base_rates.created_by > users.user_id
+Ref: room_base_rates.updated_by > users.user_id
+
+Ref: extra_rates.resort_id > resorts.resort_id
+Ref: extra_rates.created_by > users.user_id
+Ref: extra_rates.updated_by > users.user_id
+
+Ref: reservations.resort_id > resorts.resort_id
+Ref: reservations.room_type_id > room_types.room_type_id
+Ref: reservations.bedding_id > bedding_configurations.bedding_id
+Ref: reservations.created_by > users.user_id
+Ref: reservations.updated_by > users.user_id
+
+Ref: notifications.resort_id > resorts.resort_id
+Ref: notification_reads.notification_id > notifications.notification_id
+Ref: notification_reads.user_id > users.user_id

@@ -1,0 +1,621 @@
+{
+  "version": "1.0.0",
+  "darkMode": true,
+  "gridEnabling": false,
+  "detailLevel": "All",
+  "tablePositions": [
+    {
+      "name": "roles",
+      "schemaName": "public",
+      "x": 592,
+      "y": 16
+    },
+    {
+      "name": "permissions",
+      "schemaName": "public",
+      "x": 592,
+      "y": 152
+    },
+    {
+      "name": "role_permissions",
+      "schemaName": "public",
+      "x": 1136,
+      "y": 16
+    },
+    {
+      "name": "resorts",
+      "schemaName": "public",
+      "x": 592,
+      "y": 440
+    },
+    {
+      "name": "users",
+      "schemaName": "public",
+      "x": 1136,
+      "y": 248
+    },
+    {
+      "name": "user_audit_logs",
+      "schemaName": "public",
+      "x": 1664,
+      "y": 368
+    },
+    {
+      "name": "bedding_templates",
+      "schemaName": "public",
+      "x": 592,
+      "y": 296
+    },
+    {
+      "name": "room_types",
+      "schemaName": "public",
+      "x": 1664,
+      "y": 96
+    },
+    {
+      "name": "room_type_pax_rules",
+      "schemaName": "public",
+      "x": 2320,
+      "y": 488
+    },
+    {
+      "name": "bedding_configurations",
+      "schemaName": "public",
+      "x": 2320,
+      "y": 16
+    },
+    {
+      "name": "occupancy_rules",
+      "schemaName": "public",
+      "x": 2320,
+      "y": 632
+    },
+    {
+      "name": "room_inventory",
+      "schemaName": "public",
+      "x": 2320,
+      "y": 216
+    },
+    {
+      "name": "daily_room_inventory",
+      "schemaName": "public",
+      "x": 2320,
+      "y": 808
+    },
+    {
+      "name": "seasonal_rates",
+      "schemaName": "public",
+      "x": 2320,
+      "y": 1048
+    },
+    {
+      "name": "reservations",
+      "schemaName": "public",
+      "x": 2320,
+      "y": 1320
+    },
+    {
+      "name": "reference_options",
+      "schemaName": "public",
+      "x": 272,
+      "y": 16
+    },
+    {
+      "name": "system_settings",
+      "schemaName": "public",
+      "x": 16,
+      "y": 16
+    },
+    {
+      "name": "notifications",
+      "schemaName": "public",
+      "x": 1136,
+      "y": 520
+    },
+    {
+      "name": "notification_reads",
+      "schemaName": "public",
+      "x": 1664,
+      "y": 584
+    }
+  ],
+  "tableGroupCollapseStates": [],
+  "stickyNoteLayouts": [],
+  "referencePaths": [
+    {
+      "firstFieldNames": [
+        "role_id"
+      ],
+      "firstTableName": "role_permissions",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "role_id"
+      ],
+      "secondTableName": "roles",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "permission_id"
+      ],
+      "firstTableName": "role_permissions",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "permission_id"
+      ],
+      "secondTableName": "permissions",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "role_id"
+      ],
+      "firstTableName": "users",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "role_id"
+      ],
+      "secondTableName": "roles",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "resort_id"
+      ],
+      "firstTableName": "users",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "resort_id"
+      ],
+      "secondTableName": "resorts",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "created_by"
+      ],
+      "firstTableName": "users",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "user_id"
+      ],
+      "secondTableName": "users",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "updated_by"
+      ],
+      "firstTableName": "users",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "user_id"
+      ],
+      "secondTableName": "users",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "user_id"
+      ],
+      "firstTableName": "user_audit_logs",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "user_id"
+      ],
+      "secondTableName": "users",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "resort_id"
+      ],
+      "firstTableName": "room_types",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "resort_id"
+      ],
+      "secondTableName": "resorts",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "bedding_template_id"
+      ],
+      "firstTableName": "room_types",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "bedding_template_id"
+      ],
+      "secondTableName": "bedding_templates",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "created_by"
+      ],
+      "firstTableName": "room_types",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "user_id"
+      ],
+      "secondTableName": "users",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "updated_by"
+      ],
+      "firstTableName": "room_types",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "user_id"
+      ],
+      "secondTableName": "users",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "room_type_id"
+      ],
+      "firstTableName": "room_type_pax_rules",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "room_type_id"
+      ],
+      "secondTableName": "room_types",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "room_type_id"
+      ],
+      "firstTableName": "bedding_configurations",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "room_type_id"
+      ],
+      "secondTableName": "room_types",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "bedding_template_id"
+      ],
+      "firstTableName": "bedding_configurations",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "bedding_template_id"
+      ],
+      "secondTableName": "bedding_templates",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "room_type_id"
+      ],
+      "firstTableName": "occupancy_rules",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "room_type_id"
+      ],
+      "secondTableName": "room_types",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "room_type_id"
+      ],
+      "firstTableName": "room_inventory",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "room_type_id"
+      ],
+      "secondTableName": "room_types",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "resort_id"
+      ],
+      "firstTableName": "room_inventory",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "resort_id"
+      ],
+      "secondTableName": "resorts",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "created_by"
+      ],
+      "firstTableName": "room_inventory",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "user_id"
+      ],
+      "secondTableName": "users",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "updated_by"
+      ],
+      "firstTableName": "room_inventory",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "user_id"
+      ],
+      "secondTableName": "users",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "resort_id"
+      ],
+      "firstTableName": "daily_room_inventory",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "resort_id"
+      ],
+      "secondTableName": "resorts",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "room_type_id"
+      ],
+      "firstTableName": "daily_room_inventory",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "room_type_id"
+      ],
+      "secondTableName": "room_types",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "adjusted_by"
+      ],
+      "firstTableName": "daily_room_inventory",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "user_id"
+      ],
+      "secondTableName": "users",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "room_type_id"
+      ],
+      "firstTableName": "seasonal_rates",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "room_type_id"
+      ],
+      "secondTableName": "room_types",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "resort_id"
+      ],
+      "firstTableName": "seasonal_rates",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "resort_id"
+      ],
+      "secondTableName": "resorts",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "created_by"
+      ],
+      "firstTableName": "seasonal_rates",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "user_id"
+      ],
+      "secondTableName": "users",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "updated_by"
+      ],
+      "firstTableName": "seasonal_rates",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "user_id"
+      ],
+      "secondTableName": "users",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "resort_id"
+      ],
+      "firstTableName": "reservations",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "resort_id"
+      ],
+      "secondTableName": "resorts",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "room_type_id"
+      ],
+      "firstTableName": "reservations",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "room_type_id"
+      ],
+      "secondTableName": "room_types",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "created_by"
+      ],
+      "firstTableName": "reservations",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "user_id"
+      ],
+      "secondTableName": "users",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "updated_by"
+      ],
+      "firstTableName": "reservations",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "user_id"
+      ],
+      "secondTableName": "users",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "resort_id"
+      ],
+      "firstTableName": "notifications",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "resort_id"
+      ],
+      "secondTableName": "resorts",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "notification_id"
+      ],
+      "firstTableName": "notification_reads",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "notification_id"
+      ],
+      "secondTableName": "notifications",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    },
+    {
+      "firstFieldNames": [
+        "user_id"
+      ],
+      "firstTableName": "notification_reads",
+      "firstSchemaName": "public",
+      "firstRelation": "*",
+      "secondFieldNames": [
+        "user_id"
+      ],
+      "secondTableName": "users",
+      "secondSchemaName": "public",
+      "secondRelation": "1",
+      "checkPoints": []
+    }
+  ]
+}

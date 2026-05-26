@@ -1,0 +1,26 @@
+[18-Apr-2026 10:03:02 UTC] DB host: 127.0.0.1
+[18-Apr-2026 10:03:02 UTC] DB name: resort_reservation_system
+[18-Apr-2026 10:03:02 UTC] DB user: root
+[18-Apr-2026 10:03:02 UTC] DB port: 3306
+[18-Apr-2026 10:03:02 UTC] Database connection failed: SQLSTATE[28000] [1045] Access denied for user 'root'@'localhost' (using password: YES)
+[18-Apr-2026 10:03:02 UTC] PHP Fatal error:  Uncaught RuntimeException: Database connection failed. in /home/feelvxhd/resorts.bulaflights.com/Resort-Reservation-System/config/database.php:76
+Stack trace:
+#0 /home/feelvxhd/resorts.bulaflights.com/Resort-Reservation-System/app/models/User.php(12): Database->connect()
+#1 /home/feelvxhd/resorts.bulaflights.com/Resort-Reservation-System/app/services/SettingsService.php(19): User->__construct()
+#2 /home/feelvxhd/resorts.bulaflights.com/Resort-Reservation-System/public/index.php(61): SettingsService->__construct()
+#3 /home/feelvxhd/resorts.bulaflights.com/Resort-Reservation-System/index.php(3): require_once('/home/feelvxhd/...')
+#4 {main}
+  thrown in /home/feelvxhd/resorts.bulaflights.com/Resort-Reservation-System/config/database.php on line 76
+[18-Apr-2026 10:19:15 UTC] DB host: 127.0.0.1
+[18-Apr-2026 10:19:15 UTC] DB name: resort_reservation_system
+[18-Apr-2026 10:19:15 UTC] DB user: root
+[18-Apr-2026 10:19:15 UTC] DB port: 3306
+[18-Apr-2026 10:19:15 UTC] Database connection failed: SQLSTATE[28000] [1045] Access denied for user 'root'@'localhost' (using password: YES)
+[18-Apr-2026 10:19:15 UTC] PHP Fatal error:  Uncaught RuntimeException: Database connection failed. in /home/feelvxhd/resorts.bulaflights.com/Resort-Reservation-System/config/database.php:76
+Stack trace:
+#0 /home/feelvxhd/resorts.bulaflights.com/Resort-Reservation-System/app/models/User.php(12): Database->connect()
+#1 /home/feelvxhd/resorts.bulaflights.com/Resort-Reservation-System/app/services/SettingsService.php(19): User->__construct()
+#2 /home/feelvxhd/resorts.bulaflights.com/Resort-Reservation-System/public/index.php(61): SettingsService->__construct()
+#3 /home/feelvxhd/resorts.bulaflights.com/Resort-Reservation-System/index.php(3): require_once('/home/feelvxhd/...')
+#4 {main}
+  thrown in /home/feelvxhd/resorts.bulaflights.com/Resort-Reservation-System/config/database.php on line 76
